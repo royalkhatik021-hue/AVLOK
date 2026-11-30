@@ -1,97 +1,213 @@
-// AVLOK - Login & Registration System
+// AVLOK SOCIAL APP
 
-function showRegister() {
-    document.getElementById("loginBox").classList.add("hidden");
-    document.getElementById("registerBox").classList.remove("hidden");
-}
+let currentUser = JSON.parse(localStorage.getItem("avlokLoggedIn"));
 
-function showLogin() {
-    document.getElementById("registerBox").classList.add("hidden");
-    document.getElementById("loginBox").classList.remove("hidden");
-}
-
-function register() {
-    const name = document.getElementById("regName").value.trim();
-    const username = document.getElementById("regUser").value.trim();
-    const password = document.getElementById("regPass").value;
-
-    if (!name || !username || !password) {
-        alert("Please fill all fields!");
-        return;
-    }
-
-    if (password.length < 6) {
-        alert("Password must be at least 6 characters!");
-        return;
-    }
-
-    let users = JSON.parse(localStorage.getItem("avlokUsers")) || [];
-
-    const exists = users.find(user => user.username.toLowerCase() === username.toLowerCase());
-
-    if (exists) {
-        alert("Username already exists!");
-        return;
-    }
-
-    users.push({
-        name: name,
-        username: username,
-        password: password
+function showPage(page) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.add("hidden");
     });
 
-    localStorage.setItem("avlokUsers", JSON.stringify(users));
+    const selected = document.getElementById(page + "Page");
 
-    alert("Account Created Successfully!");
+    if (selected) {
+        selected.classList.remove("hidden");
+    }
 
-    document.getElementById("regName").value = "";
-    document.getElementById("regUser").value = "";
-    document.getElementById("regPass").value = "";
-
-    showLogin();
+    if (page === "profile") loadProfile();
+    if (page === "home") loadFeed();
+    if (page === "search") searchUsers();
 }
 
-function login() {
-    const username = document.getElementById("loginUser").value.trim();
-    const password = document.getElementById("loginPass").value;
+function getPosts() {
+    return JSON.parse(localStorage.getItem("avlokPosts")) || [];
+}
 
-    let users = JSON.parse(localStorage.getItem("avlokUsers")) || [];
+function createPost() {
+    const file = document.getElementById("postImage").files[0];
+    const caption = document.getElementById("postCaption").value.trim();
 
-    const user = users.find(u =>
-        u.username.toLowerCase() === username.toLowerCase() &&
-        u.password === password
-    );
-
-    if (!user) {
-        alert("Invalid Username or Password!");
+    if (!currentUser) {
+        alert("Please login first!");
         return;
     }
 
-    localStorage.setItem("avlokLoggedIn", JSON.stringify(user));
+    if (!file) {
+        alert("Please select a photo!");
+        return;
+    }
 
-    showHome(user);
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image!");
+        return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Please select an image smaller than 2 MB.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        const posts = getPosts();
+
+        posts.unshift({
+            id: Date.now(),
+            username: currentUser.username,
+            name: currentUser.name,
+            image: event.target.result,
+            caption: caption,
+            likes: []
+        });
+
+        localStorage.setItem("avlokPosts", JSON.stringify(posts));
+
+        document.getElementById("postImage").value = "";
+        document.getElementById("postCaption").value = "";
+
+        alert("Post shared successfully!");
+
+        showPage("home");
+    };
+
+    reader.readAsDataURL(file);
 }
 
-function showHome(user) {
-    document.getElementById("loginBox").classList.add("hidden");
-    document.getElementById("registerBox").classList.add("hidden");
-    document.getElementById("homeBox").classList.remove("hidden");
+function loadFeed() {
+    const feed = document.getElementById("feed");
+    const posts = getPosts();
 
-    document.getElementById("welcomeText").innerText =
-        "Welcome, " + user.name + "!";
+    feed.innerHTML = "";
+
+    if (posts.length === 0) {
+        feed.innerHTML = "<p>No posts yet. Create your first post!</p>";
+        return;
+    }
+
+    posts.forEach(post => {
+        const liked = currentUser &&
+            post.likes.includes(currentUser.username);
+
+        const card = document.createElement("div");
+        card.className = "post-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = post.name + " (@" + post.username + ")";
+
+        const image = document.createElement("img");
+        image.src = post.image;
+        image.alt = "User post";
+
+        const caption = document.createElement("p");
+        caption.textContent = post.caption;
+
+        const actions = document.createElement("div");
+        actions.className = "post-actions";
+
+        const likeButton = document.createElement("button");
+        likeButton.textContent = liked ? "♥ Liked" : "♡ Like";
+        likeButton.onclick = () => toggleLike(post.id);
+
+        const count = document.createElement("span");
+        count.textContent = post.likes.length + " Likes";
+
+        actions.append(likeButton, count);
+        card.append(heading, image, caption, actions);
+        feed.appendChild(card);
+    });
+}
+
+function toggleLike(id) {
+    if (!currentUser) {
+        alert("Please login first!");
+        return;
+    }
+
+    const posts = getPosts();
+    const post = posts.find(p => p.id === id);
+
+    if (!post) return;
+
+    if (post.likes.includes(currentUser.username)) {
+        post.likes = post.likes.filter(
+            username => username !== currentUser.username
+        );
+    } else {
+        post.likes.push(currentUser.username);
+    }
+
+    localStorage.setItem("avlokPosts", JSON.stringify(posts));
+    loadFeed();
+}
+
+function searchUsers() {
+    const input = document.getElementById("searchInput");
+    const results = document.getElementById("searchResults");
+
+    if (!input || !results) return;
+
+    const query = input.value.toLowerCase().trim();
+
+    const users = JSON.parse(localStorage.getItem("avlokUsers")) || [];
+
+    results.innerHTML = "";
+
+    users.filter(user =>
+        user.username.toLowerCase().includes(query) ||
+        user.name.toLowerCase().includes(query)
+    ).forEach(user => {
+        const item = document.createElement("p");
+        item.className = "post-card";
+        item.textContent = user.name + " (@" + user.username + ")";
+        results.appendChild(item);
+    });
+}
+
+function loadProfile() {
+    if (!currentUser) return;
+
+    document.getElementById("profileName").textContent =
+        currentUser.name;
+
+    document.getElementById("profileUsername").textContent =
+        "@" + currentUser.username;
+
+    const posts = getPosts().filter(
+        post => post.username === currentUser.username
+    );
+
+    const container = document.getElementById("myPosts");
+    container.innerHTML = "<h3>My Posts: " + posts.length + "</h3>";
+
+    posts.forEach(post => {
+        const image = document.createElement("img");
+        image.src = post.image;
+        image.alt = "My post";
+        image.style.width = "100%";
+        image.style.marginTop = "10px";
+        container.appendChild(image);
+    });
 }
 
 function logout() {
     localStorage.removeItem("avlokLoggedIn");
-
-    document.getElementById("homeBox").classList.add("hidden");
-    document.getElementById("loginBox").classList.remove("hidden");
+    currentUser = null;
+    window.location.reload();
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    const savedUser = JSON.parse(localStorage.getItem("avlokLoggedIn"));
+// Search while typing
+document.addEventListener("DOMContentLoaded", function() {
+    const searchInput = document.getElementById("searchInput");
 
-    if (savedUser) {
-        showHome(savedUser);
+    if (searchInput) {
+        searchInput.addEventListener("input", searchUsers);
+    }
+
+    currentUser = JSON.parse(localStorage.getItem("avlokLoggedIn"));
+
+    if (currentUser) {
+        showPage("home");
+    } else {
+        alert("Please login to use AVLOK.");
     }
 });
