@@ -1,4 +1,4 @@
-const CACHE_NAME = "avlok-cache-v2";
+const CACHE_NAME = "avlok-cache-v3";
 
 const FILES_TO_CACHE = [
     "./",
@@ -33,8 +33,6 @@ self.addEventListener("fetch", event => {
     if (event.request.method !== "GET") return;
 
     event.respondWith(
-        caches.match(event.request).then(cached => {
-            return cached || fetch(event.request);
-        })
+        caches.match(event.request).then(cached => cached || fetch(event.request))
     );
 });
