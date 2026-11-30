@@ -4,145 +4,172 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#713cff">
-<title>AVLOK Social</title>
-
-<link rel="manifest" href="manifest.json">
+<title>AVLOK – Your Social World</title>
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
 </head>
-
 <body>
 
-<!-- LOGIN PAGE -->
+<!-- AUTHENTICATION -->
 <section id="authPage" class="auth-page">
-    <div class="auth-logo">AVLOK</div>
-    <p>Your Social World</p>
+    <div class="auth-card">
+        <div class="brand-logo">A</div>
+        <h1>AVLOK</h1>
+        <p class="tagline">Your Social World</p>
 
-    <div id="loginBox" class="auth-box">
-        <h2>Welcome Back!</h2>
-        <input id="loginUser" placeholder="Username">
-        <input id="loginPass" type="password" placeholder="Password">
-        <button onclick="login()">Login</button>
-        <p>New User? <span onclick="showRegister()">Create Account</span></p>
-    </div>
+        <div id="loginBox">
+            <h2>Welcome Back!</h2>
+            <p>Login to continue your journey</p>
 
-    <div id="registerBox" class="auth-box hidden">
-        <h2>Create Account</h2>
-        <input id="regName" placeholder="Full Name">
-        <input id="regUser" placeholder="Username">
-        <input id="regPass" type="password" placeholder="Password">
-        <button onclick="register()">Sign Up</button>
-        <p>Already registered? <span onclick="showLogin()">Login</span></p>
+            <input id="loginUsername" placeholder="Username" autocomplete="username">
+            <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+
+            <button class="primary-btn" onclick="login()">Login</button>
+
+            <p class="switch-text">
+                New to AVLOK?
+                <span onclick="showRegister()">Create Account</span>
+            </p>
+        </div>
+
+        <div id="registerBox" style="display:none">
+            <h2>Create Account</h2>
+            <p>Join the AVLOK community</p>
+
+            <input id="regName" placeholder="Full Name">
+            <input id="regUsername" placeholder="Choose Username">
+            <input id="regPassword" type="password" placeholder="Create Password">
+
+            <button class="primary-btn" onclick="register()">Sign Up</button>
+
+            <p class="switch-text">
+                Already have an account?
+                <span onclick="showLogin()">Login</span>
+            </p>
+        </div>
     </div>
 </section>
 
 <!-- MAIN APP -->
-<div id="mainApp" class="hidden">
+<div id="mainApp" style="display:none">
 
 <header class="topbar">
     <h1>AVLOK</h1>
-    <div>
-        <button onclick="showPage('notifications')">♡</button>
-        <button onclick="showPage('chat')">✉</button>
+    <div class="top-actions">
+        <button onclick="showPage('notificationsPage')">♡</button>
+        <button onclick="showPage('chatPage')">✉</button>
     </div>
 </header>
 
+<main>
+
 <!-- HOME -->
 <section id="homePage" class="page">
-    <div class="stories">
-        <div class="story" onclick="showPage('createStory')">
-            <div class="story-circle">+</div>
-            <small>Your Story</small>
-        </div>
-        <div id="storyList"></div>
+    <div class="section-heading">
+        <h2>Stories</h2>
+        <span onclick="showPage('createStoryPage')">＋ Add Story</span>
     </div>
 
-    <h2>Explore Your World</h2>
+    <div class="stories" id="storyList"></div>
+
+    <div class="welcome-banner">
+        <h2>Explore Your World ✨</h2>
+        <p>Share moments. Connect with people.</p>
+    </div>
+
     <div id="feed"></div>
 </section>
 
 <!-- SEARCH -->
-<section id="searchPage" class="page hidden">
-    <h2>Discover</h2>
-    <input id="searchInput" placeholder="Search people...">
+<section id="searchPage" class="page" style="display:none">
+    <h2>Discover People</h2>
+    <input id="searchInput" placeholder="Search username...">
     <div id="searchResults"></div>
 </section>
 
 <!-- CREATE POST -->
-<section id="createPage" class="page hidden">
+<section id="createPage" class="page" style="display:none">
     <h2>Create Post</h2>
-    <input type="file" id="postImage" accept="image/*">
-    <textarea id="postCaption" placeholder="Write something..."></textarea>
-    <button onclick="createPost()">Share Post</button>
+    <div class="form-card">
+        <input type="file" id="postImage" accept="image/*">
+        <textarea id="postCaption" placeholder="Write something..."></textarea>
+        <button class="primary-btn" onclick="createPost()">Share Post</button>
+    </div>
 </section>
 
-<!-- STORIES -->
-<section id="createStoryPage" class="page hidden">
+<!-- CREATE STORY -->
+<section id="createStoryPage" class="page" style="display:none">
     <h2>Create Story</h2>
-    <input type="file" id="storyImage" accept="image/*">
-    <button onclick="createStory()">Upload Story</button>
+    <div class="form-card">
+        <input type="file" id="storyImage" accept="image/*">
+        <button class="primary-btn" onclick="createStory()">Upload Story</button>
+    </div>
 </section>
 
 <!-- NOTIFICATIONS -->
-<section id="notificationsPage" class="page hidden">
+<section id="notificationsPage" class="page" style="display:none">
     <h2>Notifications</h2>
-    <div id="notificationList">No notifications yet.</div>
+    <div id="notificationList"></div>
 </section>
 
 <!-- CHAT -->
-<section id="chatPage" class="page hidden">
+<section id="chatPage" class="page" style="display:none">
     <h2>Messages</h2>
-    <input id="chatSearch" placeholder="Find a user">
-    <div id="chatList">No conversations yet.</div>
+    <input id="chatSearch" placeholder="Search people...">
+    <div id="chatList"></div>
 </section>
 
 <!-- PROFILE -->
-<section id="profilePage" class="page hidden">
-    <div class="profile-header">
+<section id="profilePage" class="page" style="display:none">
+    <div class="profile-card">
         <div class="profile-avatar">A</div>
-        <h2 id="profileName">My Profile</h2>
+        <h2 id="profileName">Your Name</h2>
         <p id="profileUsername">@username</p>
-    </div>
 
-    <div class="profile-stats">
-        <div><b id="postCount">0</b><small>Posts</small></div>
-        <div><b id="followerCount">0</b><small>Followers</small></div>
-        <div><b id="followingCount">0</b><small>Following</small></div>
-    </div>
+        <div class="profile-stats">
+            <div><b id="postCount">0</b><span>Posts</span></div>
+            <div><b id="followerCount">0</b><span>Followers</span></div>
+            <div><b id="followingCount">0</b><span>Following</span></div>
+        </div>
 
-    <button onclick="showPage('editProfile')">Edit Profile</button>
-    <div id="myPosts" class="profile-grid"></div>
+        <button class="secondary-btn" onclick="showPage('editProfilePage')">Edit Profile</button>
+        <button class="secondary-btn" onclick="showPage('settingsPage')">Settings ⚙</button>
+    </div>
+    <div id="myPosts"></div>
 </section>
 
 <!-- EDIT PROFILE -->
-<section id="editProfilePage" class="page hidden">
+<section id="editProfilePage" class="page" style="display:none">
     <h2>Edit Profile</h2>
-    <input id="editName" placeholder="Your Name">
-    <input id="editBio" placeholder="Your Bio">
-    <button onclick="saveProfile()">Save Changes</button>
+    <div class="form-card">
+        <input id="editName" placeholder="Full Name">
+        <textarea id="editBio" placeholder="Your Bio"></textarea>
+        <button class="primary-btn" onclick="saveProfile()">Save Changes</button>
+    </div>
 </section>
 
 <!-- SETTINGS -->
-<section id="settingsPage" class="page hidden">
+<section id="settingsPage" class="page" style="display:none">
     <h2>Settings</h2>
-
-    <h3>Appearance</h3>
-    <select id="themeSelect" onchange="changeTheme(this.value)">
-        <option value="light">Light Theme</option>
-        <option value="dark">Dark Theme</option>
-        <option value="system">System Default</option>
-    </select>
-
-    <h3>Account</h3>
-    <button onclick="logout()">Logout</button>
+    <div class="form-card">
+        <label>Choose Theme</label>
+        <select id="themeSelect" onchange="changeTheme(this.value)">
+            <option value="light">Light Mode</option>
+            <option value="dark">Dark Mode</option>
+        </select>
+        <button class="secondary-btn" onclick="logout()">Logout</button>
+    </div>
 </section>
+
+</main>
 
 <!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
-    <button onclick="showPage('home')">⌂<small>Home</small></button>
-    <button onclick="showPage('search')">⌕<small>Search</small></button>
-    <button onclick="showPage('create')">＋<small>Create</small></button>
-    <button onclick="showPage('notifications')">♡<small>Activity</small></button>
-    <button onclick="showPage('profile')">◉<small>Profile</small></button>
+    <button onclick="showPage('homePage')">⌂<span>Home</span></button>
+    <button onclick="showPage('searchPage')">⌕<span>Search</span></button>
+    <button onclick="showPage('createPage')">＋<span>Create</span></button>
+    <button onclick="showPage('notificationsPage')">♡<span>Activity</span></button>
+    <button onclick="showPage('profilePage')">◉<span>Profile</span></button>
 </nav>
 
 </div>
