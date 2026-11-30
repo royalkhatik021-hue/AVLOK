@@ -1,63 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#713cff">
-    <title>AVLOK Social</title>
-    <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#713cff">
+<title>AVLOK Social</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+<!-- LOGIN PAGE -->
+<section id="authPage" class="auth-page">
+    <div class="auth-logo">AVLOK</div>
+    <p>Your Social World</p>
+
+    <div id="loginBox" class="auth-box">
+        <h2>Welcome Back!</h2>
+        <input id="loginUser" placeholder="Username">
+        <input id="loginPass" type="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <p>New User? <span onclick="showRegister()">Create Account</span></p>
+    </div>
+
+    <div id="registerBox" class="auth-box hidden">
+        <h2>Create Account</h2>
+        <input id="regName" placeholder="Full Name">
+        <input id="regUser" placeholder="Username">
+        <input id="regPass" type="password" placeholder="Password">
+        <button onclick="register()">Sign Up</button>
+        <p>Already registered? <span onclick="showLogin()">Login</span></p>
+    </div>
+</section>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="hidden">
+
 <header class="topbar">
     <h1>AVLOK</h1>
-    <button onclick="showPage('notifications')">♡</button>
+    <div>
+        <button onclick="showPage('notifications')">♡</button>
+        <button onclick="showPage('chat')">✉</button>
+    </div>
 </header>
 
-<main>
-
-    <section id="homePage" class="page">
-        <div class="stories">
-            <div class="story" onclick="showPage('profile')">
-                <div class="story-circle">+</div>
-                <small>Your Story</small>
-            </div>
+<!-- HOME -->
+<section id="homePage" class="page">
+    <div class="stories">
+        <div class="story" onclick="showPage('createStory')">
+            <div class="story-circle">+</div>
+            <small>Your Story</small>
         </div>
+        <div id="storyList"></div>
+    </div>
 
-        <h2>Home Feed</h2>
-        <div id="feed"></div>
-    </section>
+    <h2>Explore Your World</h2>
+    <div id="feed"></div>
+</section>
 
-    <section id="searchPage" class="page hidden">
-        <h2>Search</h2>
-        <input id="searchInput" placeholder="Search users...">
-        <div id="searchResults"></div>
-    </section>
+<!-- SEARCH -->
+<section id="searchPage" class="page hidden">
+    <h2>Discover</h2>
+    <input id="searchInput" placeholder="Search people...">
+    <div id="searchResults"></div>
+</section>
 
-    <section id="createPage" class="page hidden">
-        <h2>Create Post</h2>
-        <input type="file" id="postImage" accept="image/*">
-        <textarea id="postCaption" placeholder="Write a caption..."></textarea>
-        <button onclick="createPost()">Share Post</button>
-    </section>
+<!-- CREATE POST -->
+<section id="createPage" class="page hidden">
+    <h2>Create Post</h2>
+    <input type="file" id="postImage" accept="image/*">
+    <textarea id="postCaption" placeholder="Write something..."></textarea>
+    <button onclick="createPost()">Share Post</button>
+</section>
 
-    <section id="notificationsPage" class="page hidden">
-        <h2>Notifications</h2>
-        <p>No notifications yet.</p>
-    </section>
+<!-- STORIES -->
+<section id="createStoryPage" class="page hidden">
+    <h2>Create Story</h2>
+    <input type="file" id="storyImage" accept="image/*">
+    <button onclick="createStory()">Upload Story</button>
+</section>
 
-    <section id="profilePage" class="page hidden">
-        <h2>My Profile</h2>
-        <h3 id="profileName"></h3>
-        <p id="profileUsername"></p>
-        <div id="myPosts"></div>
-        <button onclick="logout()">Logout</button>
-    </section>
+<!-- NOTIFICATIONS -->
+<section id="notificationsPage" class="page hidden">
+    <h2>Notifications</h2>
+    <div id="notificationList">No notifications yet.</div>
+</section>
 
-</main>
+<!-- CHAT -->
+<section id="chatPage" class="page hidden">
+    <h2>Messages</h2>
+    <input id="chatSearch" placeholder="Find a user">
+    <div id="chatList">No conversations yet.</div>
+</section>
 
+<!-- PROFILE -->
+<section id="profilePage" class="page hidden">
+    <div class="profile-header">
+        <div class="profile-avatar">A</div>
+        <h2 id="profileName">My Profile</h2>
+        <p id="profileUsername">@username</p>
+    </div>
+
+    <div class="profile-stats">
+        <div><b id="postCount">0</b><small>Posts</small></div>
+        <div><b id="followerCount">0</b><small>Followers</small></div>
+        <div><b id="followingCount">0</b><small>Following</small></div>
+    </div>
+
+    <button onclick="showPage('editProfile')">Edit Profile</button>
+    <div id="myPosts" class="profile-grid"></div>
+</section>
+
+<!-- EDIT PROFILE -->
+<section id="editProfilePage" class="page hidden">
+    <h2>Edit Profile</h2>
+    <input id="editName" placeholder="Your Name">
+    <input id="editBio" placeholder="Your Bio">
+    <button onclick="saveProfile()">Save Changes</button>
+</section>
+
+<!-- SETTINGS -->
+<section id="settingsPage" class="page hidden">
+    <h2>Settings</h2>
+
+    <h3>Appearance</h3>
+    <select id="themeSelect" onchange="changeTheme(this.value)">
+        <option value="light">Light Theme</option>
+        <option value="dark">Dark Theme</option>
+        <option value="system">System Default</option>
+    </select>
+
+    <h3>Account</h3>
+    <button onclick="logout()">Logout</button>
+</section>
+
+<!-- BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
     <button onclick="showPage('home')">⌂<small>Home</small></button>
     <button onclick="showPage('search')">⌕<small>Search</small></button>
@@ -66,7 +145,8 @@
     <button onclick="showPage('profile')">◉<small>Profile</small></button>
 </nav>
 
-<script src="script.js"></script>
+</div>
 
+<script src="script.js"></script>
 </body>
 </html>
