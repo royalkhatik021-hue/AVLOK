@@ -4,72 +4,69 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#713cff">
-
-    <title>AVLOK</title>
-
+    <title>AVLOK Social</title>
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
+<header class="topbar">
+    <h1>AVLOK</h1>
+    <button onclick="showPage('notifications')">♡</button>
+</header>
 
-        <div class="logo">AVLOK</div>
-        <p class="tagline">Your Social World</p>
+<main>
 
-        <div id="loginBox" class="box">
-
-            <h2>Welcome Back!</h2>
-
-            <input type="text" id="loginUser"
-                placeholder="Username">
-
-            <input type="password" id="loginPass"
-                placeholder="Password">
-
-            <button onclick="login()">Login</button>
-
-            <p>New to AVLOK?
-                <span onclick="showRegister()">Create Account</span>
-            </p>
-
+    <section id="homePage" class="page">
+        <div class="stories">
+            <div class="story" onclick="showPage('profile')">
+                <div class="story-circle">+</div>
+                <small>Your Story</small>
+            </div>
         </div>
 
-        <div id="registerBox" class="box hidden">
+        <h2>Home Feed</h2>
+        <div id="feed"></div>
+    </section>
 
-            <h2>Create Account</h2>
+    <section id="searchPage" class="page hidden">
+        <h2>Search</h2>
+        <input id="searchInput" placeholder="Search users...">
+        <div id="searchResults"></div>
+    </section>
 
-            <input type="text" id="regName"
-                placeholder="Your Name">
+    <section id="createPage" class="page hidden">
+        <h2>Create Post</h2>
+        <input type="file" id="postImage" accept="image/*">
+        <textarea id="postCaption" placeholder="Write a caption..."></textarea>
+        <button onclick="createPost()">Share Post</button>
+    </section>
 
-            <input type="text" id="regUser"
-                placeholder="Create Username">
+    <section id="notificationsPage" class="page hidden">
+        <h2>Notifications</h2>
+        <p>No notifications yet.</p>
+    </section>
 
-            <input type="password" id="regPass"
-                placeholder="Create Password">
+    <section id="profilePage" class="page hidden">
+        <h2>My Profile</h2>
+        <h3 id="profileName"></h3>
+        <p id="profileUsername"></p>
+        <div id="myPosts"></div>
+        <button onclick="logout()">Logout</button>
+    </section>
 
-            <button onclick="register()">Sign Up</button>
+</main>
 
-            <p>Already have an account?
-                <span onclick="showLogin()">Login</span>
-            </p>
+<nav class="bottom-nav">
+    <button onclick="showPage('home')">⌂<small>Home</small></button>
+    <button onclick="showPage('search')">⌕<small>Search</small></button>
+    <button onclick="showPage('create')">＋<small>Create</small></button>
+    <button onclick="showPage('notifications')">♡<small>Activity</small></button>
+    <button onclick="showPage('profile')">◉<small>Profile</small></button>
+</nav>
 
-        </div>
-
-        <div id="homeBox" class="box hidden">
-
-            <h2 id="welcomeText">Welcome!</h2>
-
-            <p>Welcome to your AVLOK Social World.</p>
-
-            <button onclick="logout()">Logout</button>
-
-        </div>
-
-    </div>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
