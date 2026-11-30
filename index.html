@@ -1,28 +1,75 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#6c3cff">
-    <meta name="description" content="AVLOK Social Media App">
+    <meta name="theme-color" content="#713cff">
+
     <title>AVLOK</title>
 
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <div id="app">
-        <header>
-            <h1>AVLOK</h1>
-        </header>
+    <div class="container">
 
-        <main id="mainContent">
-            <h2>Welcome to AVLOK</h2>
-            <p>Your Social World</p>
-        </main>
+        <div class="logo">AVLOK</div>
+        <p class="tagline">Your Social World</p>
+
+        <div id="loginBox" class="box">
+
+            <h2>Welcome Back!</h2>
+
+            <input type="text" id="loginUser"
+                placeholder="Username">
+
+            <input type="password" id="loginPass"
+                placeholder="Password">
+
+            <button onclick="login()">Login</button>
+
+            <p>New to AVLOK?
+                <span onclick="showRegister()">Create Account</span>
+            </p>
+
+        </div>
+
+        <div id="registerBox" class="box hidden">
+
+            <h2>Create Account</h2>
+
+            <input type="text" id="regName"
+                placeholder="Your Name">
+
+            <input type="text" id="regUser"
+                placeholder="Create Username">
+
+            <input type="password" id="regPass"
+                placeholder="Create Password">
+
+            <button onclick="register()">Sign Up</button>
+
+            <p>Already have an account?
+                <span onclick="showLogin()">Login</span>
+            </p>
+
+        </div>
+
+        <div id="homeBox" class="box hidden">
+
+            <h2 id="welcomeText">Welcome!</h2>
+
+            <p>Welcome to your AVLOK Social World.</p>
+
+            <button onclick="logout()">Logout</button>
+
+        </div>
+
     </div>
 
     <script src="script.js"></script>
+
 </body>
 </html>
