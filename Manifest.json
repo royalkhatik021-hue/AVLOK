@@ -1,0 +1,12 @@
+{
+  "name": "AVLOK Social App",
+  "short_name": "AVLOK",
+  "description": "Your Social World",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f5fa",
+  "theme_color": "#713cff",
+  "icons": []
+}
