@@ -69,9 +69,6 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
 .profile-pic{width:84px;height:84px;border-radius:50%;padding:4px;background:conic-gradient(var(--gold),var(--pink),var(--purple),var(--cyan),var(--gold));flex:none}
 .profile-pic .avatar{font-size:29px}
 .stats{display:flex;gap:25px;margin:17px 0}.stats b{display:block;font-size:18px}.stats span{font-size:11px;color:var(--muted)}
-.creator-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
-.creator-info{flex:1;min-width:0}.creator-info strong{display:block;font-size:13px}.creator-info small{color:var(--muted);font-size:11px}
-.follow-btn{border:0;border-radius:10px;padding:8px 12px;background:linear-gradient(110deg,var(--purple),var(--pink));color:#fff;font-size:12px;font-weight:700}.follow-btn.following{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .profile-tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .profile-tools button{background:var(--panel2);border:1px solid var(--line);padding:10px 13px;border-radius:12px;color:var(--muted);font-size:12px}
 .toast{display:none;position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#292147;color:white;padding:12px 17px;border-radius:12px;z-index:90;white-space:nowrap;box-shadow:var(--shadow)}
@@ -147,7 +144,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
 <section id="activity" class="page"><div class="head"><h2>Activity</h2></div><div class="card form"><p>✨ Welcome to AVLOK. Your creator journey starts here.</p><p class="muted">New likes, comments and follow notifications will appear here when a backend is connected.</p></div></section>
 <section id="profile" class="page">
  <div class="card form"><div class="profile-head"><div class="profile-pic"><div class="avatar" id="profileAvatar">A</div></div><div><h2 id="profileName" style="margin:0 0 5px">AVLOK Creator</h2><span class="muted" id="profileBio">Your space. Your spark.</span><br><span class="badge">LEVEL 01 · RISING CREATOR</span></div></div>
- <div class="stats"><div><b id="postCount">0</b><span>Posts</span></div><div><b id="followersCount">0</b><span>Followers</span></div><div><b id="followingCount">0</b><span>Following</span></div></div>
+ <div class="stats"><div><b id="postCount">0</b><span>Posts</span></div><div><b>0</b><span>Followers</span></div><div><b>0</b><span>Following</span></div></div>
  <div class="profile-tools"><button onclick="document.getElementById('profilePhoto').click()">📷 Change profile photo</button><button onclick="editProfile()">✎ Edit profile</button></div><input id="profilePhoto" type="file" accept="image/*" hidden>
  </div><div class="head"><h2>Your posts</h2></div><div id="myPosts"></div>
 </section>
@@ -170,8 +167,8 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
 <script>
 const $=id=>document.getElementById(id);
 const STORE='avlok_demo_v3';
-let state={posts:[],photo:'',name:'AVLOK Creator',bio:'Your space. Your spark.',xp:0,quests:[],following:[]};
-try{const saved=JSON.parse(localStorage.getItem(STORE)||'null');if(saved)state={...state,...saved};if(!Array.isArray(state.following))state.following=[]}catch(e){}
+let state={posts:[],photo:'',name:'AVLOK Creator',bio:'Your space. Your spark.',xp:0,quests:[]};
+try{const saved=JSON.parse(localStorage.getItem(STORE)||'null');if(saved)state={...state,...saved}}catch(e){}
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){toast('Storage full. Large media upload nahi ho paya.')}} 
 function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
 function iconHeart(){return '<svg class="ui-icon" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 10.2-8.8 10.2S3.2 14 3.2 8.8A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg>'}
@@ -211,16 +208,14 @@ function savePost(id,btn){const p=state.posts.find(x=>x.id===id);if(!p){toast('D
 function commentPost(id){const box=$('comments-'+id);if(!box)return;box.innerHTML=`<div class="comment-row"><input class="field" id="comment-${id}" placeholder="Write a comment..." style="margin:0"><button class="primary" onclick="sendComment('${id}')">Send</button></div>`}
 function sendComment(id){const input=$('comment-'+id);if(input&&input.value.trim())toast('Comment demo: '+input.value.trim());if(input)input.value=''}
 function sharePost(id){if(navigator.share){navigator.share({title:'AVLOK',text:'Check out this AVLOK post!'})}else toast('Share link backend ke baad available hoga')}
-function renderProfile(){renderAvatar();$('postCount').textContent=state.posts.length;$('followersCount').textContent=0;$('followingCount').textContent=state.following.length;$('myPosts').innerHTML=state.posts.length?state.posts.map(postCard).join(''):'<div class="empty">Abhi aapki koi post nahi hai. Pehli post banane ke liye Create par tap karein.</div>'}
+function renderProfile(){renderAvatar();$('postCount').textContent=state.posts.length;$('myPosts').innerHTML=state.posts.length?state.posts.map(postCard).join(''):'<div class="empty">Abhi aapki koi post nahi hai. Pehli post banane ke liye Create par tap karein.</div>'}
 $('profilePhoto').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Image file select karein');return}if(f.size>2*1024*1024){toast('Profile photo 2 MB se chhoti rakhein');return}const r=new FileReader();r.onload=()=>{state.photo=r.result;persist();renderAvatar();toast('Profile photo update ho gayi')};r.readAsDataURL(f)});
 function editProfile(){const n=prompt('Your display name:',state.name);if(n===null)return;const b=prompt('Short bio:',state.bio);state.name=n.trim()||'AVLOK Creator';if(b!==null)state.bio=b.trim();persist();renderProfile();renderFeed();toast('Profile update ho gayi')}
-const demoCreators=[{id:'anaya',name:'anaya',topic:'Art & design'},{id:'rohan',name:'rohan',topic:'Photography'},{id:'mehak',name:'mehak',topic:'Learning'},{id:'arjun',name:'arjun',topic:'Creator'}];
-function searchPeople(){const q=$('search').value.trim().toLowerCase();const people=demoCreators.filter(p=>(p.name+' '+p.topic).toLowerCase().includes(q));$('results').innerHTML=people.map(p=>`<div class="creator-row"><div class="avatar" style="width:42px;height:42px;flex:none">${p.name[0].toUpperCase()}</div><div class="creator-info"><strong>${safeText(p.name)}</strong><small>${safeText(p.topic)}</small></div><button class="follow-btn ${state.following.includes(p.id)?'following':''}" onclick="toggleFollow('${p.id}')">${state.following.includes(p.id)?'Following':'Follow'}</button></div>`).join('')||'No creators found.'}
-function toggleFollow(id){const i=state.following.indexOf(id);if(i>=0){state.following.splice(i,1);toast('Unfollow kar diya')}else{state.following.push(id);toast('Ab aap '+id+' ko follow kar rahe hain')}persist();searchPeople();$('followingCount').textContent=state.following.length}
+function searchPeople(){const q=$('search').value.trim().toLowerCase();const people=['anaya · Art & design','rohan · Photography','mehak · Learning','arjun · Creator'];$('results').innerHTML=(q?people.filter(x=>x.toLowerCase().includes(q)):people).map(x=>`<div class="hallrow">${safeText(x)}</div>`).join('')||'No creators found.'}
 function completeQuest(key){if(state.quests.includes(key)){toast('Ye quest pehle complete ho chuki hai');return}const points={post:50,learn:30,community:20,photo:40};state.quests.push(key);state.xp+=points[key];persist();updateXP();$('modalTitle').textContent='Quest completed!';$('modalText').textContent=`Aapko ${points[key]} XP mile. Great progress!`; $('modal').classList.add('show')}
 function updateXP(){const x=state.xp;$('questXP').textContent=x+' XP';$('xpLabel').textContent=x+' / 1000 XP';$('xpPercent').textContent=Math.min(100,Math.round(x/10))+'%';$('xpBar').style.width=Math.min(100,x/10)+'%'}
 function closeModal(){$('modal').classList.remove('show')}
-renderAvatar();renderFeed();renderProfile();updateXP();searchPeople();
+renderAvatar();renderFeed();renderProfile();updateXP();
 </script>
 </body>
 </html>
