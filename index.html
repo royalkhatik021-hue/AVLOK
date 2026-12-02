@@ -167,7 +167,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
 <script>
 const $=id=>document.getElementById(id);
 const STORE='avlok_demo_v3';
-let state={posts:[],photo:'',name:'AVLOK Creator',bio:'Your space. Your spark.',xp:0,quests:[]};
+let state={posts:[],photo:'',name:'AVLOK Creator',bio:'Your space. Your spark.',xp:0,quests:[],following:[]};
 try{const saved=JSON.parse(localStorage.getItem(STORE)||'null');if(saved)state={...state,...saved}}catch(e){}
 function persist(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch(e){toast('Storage full. Large media upload nahi ho paya.')}} 
 function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
