@@ -19,8 +19,6 @@ button{cursor:pointer;color:inherit}
 .side{position:sticky;top:12px}
 .nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:5px 0;background:transparent;border-radius:12px;color:var(--muted);padding:13px;border:0}
 .nav button.active,.nav button:hover{background:#9b6cff25;color:var(--text)}
-.create,.primary{background:linear-gradient(110deg,var(--purple),var(--pink));padding:13px 17px;border-radius:13px;font-weight:800;color:white;border:0}
-.create{width:100%;margin-top:12px}
 .hero{padding:25px;border-radius:22px;background:linear-gradient(115deg,#39216c,#7a3c9d,#bd4d9d);margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 15px 40px #7c3da533}
 .hero:after{content:"✦";position:absolute;right:20px;top:-35px;font-size:170px;color:#ffffff22;pointer-events:none}
 .eyebrow{font-size:11px;letter-spacing:2px;font-weight:800}
