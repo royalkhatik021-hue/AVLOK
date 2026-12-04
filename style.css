@@ -115,3 +115,34 @@ textarea.field{min-height:100px;resize:vertical}
  .rankgrid{grid-template-columns:repeat(2,1fr)}
  .postmedia{max-height:320px}
 }
+/* AVLOK NEW BUTTON DESIGN */
+.primary,
+.create,
+.close,
+.profile-tools button {
+    background: linear-gradient(135deg, #8b5cf6, #d946ef);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 22px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 18px #a855f755;
+    transition: all 0.25s ease;
+}
+
+.primary:hover,
+.create:hover,
+.close:hover,
+.profile-tools button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px #a855f788;
+    filter: brightness(1.12);
+}
+
+.primary:active,
+.create:active,
+.close:active,
+.profile-tools button:active {
+    transform: scale(0.96);
+}
