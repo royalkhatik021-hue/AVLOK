@@ -8,72 +8,188 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <div class="app">
 <header class="top">
  <div class="brand"><div class="logo">A</div><div>AVLOK<small>CREATE YOUR WORLD</small></div></div>
  <div class="top-actions">
-  <button class="icon" aria-label="Messages" onclick="go('chat')"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-9.5A7.5 7.5 0 0 1 10.5 4H12"/><path d="M16 3v6M13 6h6"/></svg></button>
-  <button class="icon" aria-label="Theme" onclick="toggleTheme()"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-  <button class="icon" aria-label="Notifications" onclick="go('activity')"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+  <button class="icon" aria-label="Messages" onclick="go('chat')">✉</button>
+  <button class="icon" aria-label="Theme" onclick="toggleTheme()">☼</button>
+  <button class="icon" aria-label="Notifications" onclick="go('activity')">♧</button>
  </div>
 </header>
+
 <div class="layout">
-<aside class="side"><nav class="nav">
+<aside class="side">
+<nav class="nav">
  <button class="active" data-page="home" onclick="go('home')">⌂ <span>Home</span></button>
  <button data-page="discover" onclick="go('discover')">⌕ <span>Discover</span></button>
  <button data-page="shorts" onclick="go('shorts')">✦ <span>AVLOK Shorts</span></button>
- <button data-page="reels" onclick="go('reels')">▶ <span>Reels</span></button>
  <button data-page="quests" onclick="go('quests')">✧ <span>Quest Zone</span></button>
  <button data-page="hall" onclick="go('hall')">♛ <span>Hall of Fame</span></button>
  <button data-page="chat" onclick="go('chat')">▤ <span>Messages</span></button>
  <button data-page="profile" onclick="go('profile')">◉ <span>My Profile</span></button>
  <button data-page="activity" onclick="go('activity')">♧ <span>Activity</span></button>
-</nav><button class="create" onclick="go('create')">＋ Create Post</button></aside>
+</nav>
+<button class="create" onclick="go('create')">＋ Create Post</button>
+</aside>
+
 <main>
 <section id="home" class="page active">
- <div class="hero"><div class="eyebrow">✦ YOUR SPACE. YOUR SPARK.</div><h1>Ideas ko banao<br>apni pehchaan.</h1><p>Share creativity, complete quests, earn XP and shine in the AVLOK universe.</p><span class="pill">LEVEL 01 · RISING CREATOR</span></div>
+ <div class="hero">
+  <div class="eyebrow">✦ YOUR SPACE. YOUR SPARK.</div>
+  <h1>Ideas ko banao<br>apni pehchaan.</h1>
+  <p>Share creativity, complete quests, earn XP and shine in the AVLOK universe.</p>
+  <span class="pill">LEVEL 01 · RISING CREATOR</span>
+ </div>
+
  <div class="head"><h2>Moments</h2><span class="muted">Community stories →</span></div>
- <div class="stories"><div class="story" onclick="go('create')"><div class="ring"><div class="avatar">＋</div></div>Your story</div><div class="story"><div class="ring"><div class="avatar">🌻</div></div>anaya</div><div class="story"><div class="ring"><div class="avatar">🎨</div></div>rohan</div><div class="story"><div class="ring"><div class="avatar">📸</div></div>mehak</div><div class="story"><div class="ring"><div class="avatar">🚀</div></div>arjun</div></div>
- <div class="head"><h2>Your Community</h2><span class="muted">Fresh inspiration</span></div><div id="feed"></div>
+ <div class="stories">
+  <div class="story" onclick="go('create')"><div class="ring"><div class="avatar">＋</div></div>Your story</div>
+  <div class="story"><div class="ring"><div class="avatar">🌻</div></div>anaya</div>
+  <div class="story"><div class="ring"><div class="avatar">🎨</div></div>rohan</div>
+  <div class="story"><div class="ring"><div class="avatar">📸</div></div>mehak</div>
+  <div class="story"><div class="ring"><div class="avatar">🚀</div></div>arjun</div>
+ </div>
+
+ <div class="head"><h2>Your Community</h2><span class="muted">Fresh inspiration</span></div>
+ <div id="feed"></div>
 </section>
+
 <section id="create" class="page">
  <div class="head"><h2>Create something wonderful</h2><span class="badge">Creator space</span></div>
- <div class="card form"><label class="muted" for="caption">Your caption</label><textarea id="caption" class="field" placeholder="What's inspiring you today?"></textarea><label class="muted" for="media">Add photo or video</label><input id="media" type="file" accept="image/*,video/*" class="field"><button class="primary" onclick="publish()">Publish post ↗</button><p class="muted">Demo mode: posts isi device/browser mein save hongi.</p></div>
+ <div class="card form">
+  <label class="muted" for="caption">Your caption</label>
+  <textarea id="caption" class="field" placeholder="What's inspiring you today?"></textarea>
+  <label class="muted" for="media">Add photo or video</label>
+  <input id="media" type="file" accept="image/*,video/*" class="field">
+  <button class="primary" onclick="publish()">Publish post ↗</button>
+  <p class="muted">Demo mode: posts isi device/browser mein save hongi.</p>
+ </div>
 </section>
-<section id="discover" class="page"><div class="head"><h2>Discover creators</h2></div><div class="card form"><input id="search" class="field" placeholder="Search creators, skills, topics..." oninput="searchPeople()"><div id="results" class="muted">🎨 Creative community　 📚 Learning　 📸 Photography</div></div></section>
-<section id="shorts" class="page"><div class="head"><h2>AVLOK Shorts</h2><span class="badge">Quick inspiration</span></div><div class="grid"><div class="art">▶<br><small style="font-size:13px">CREATE IN 30 SEC</small></div><div class="art">✦<br><small style="font-size:13px">SKILL SPOTLIGHT</small></div></div><p class="muted">Short video section demo preview.</p></section>
-<section id="reels" class="page"><div class="head"><h2>AVLOK Reels</h2><span class="badge">Short videos</span></div><div id="reelsFeed"></div><p class="muted">Video posts you publish will appear here.</p></section>
-<section id="quests" class="page"><div class="head"><h2>Quest Zone</h2><span class="badge" id="questXP">0 XP</span></div><div class="hero"><div class="eyebrow">YOUR NEXT MILESTONE</div><h1>Make progress<br>mean something.</h1><p>Create, learn and help your community.</p><span class="pill" id="xpLabel">0 / 1000 XP</span></div><div class="grid">
- <div class="quest">✍️ <strong>Share an original idea</strong><p class="muted">Publish your first post.</p><button class="badge" onclick="completeQuest('post')">Complete · +50 XP</button></div>
- <div class="quest">📚 <strong>Knowledge spark</strong><p class="muted">Explore a learning topic.</p><button class="badge" onclick="completeQuest('learn')">Complete · +30 XP</button></div>
- <div class="quest">🤝 <strong>Community helper</strong><p class="muted">Visit Discover.</p><button class="badge" onclick="completeQuest('community')">Complete · +20 XP</button></div>
- <div class="quest">📷 <strong>Photo storyteller</strong><p class="muted">Share a photo with its story.</p><button class="badge" onclick="completeQuest('photo')">Complete · +40 XP</button></div>
- </div><div class="xp"><div class="xp-top"><span>Creator progress</span><span id="xpPercent">0%</span></div><div class="bar"><i id="xpBar" style="width:0%"></i></div><span class="muted">Demo XP points are stored on this device.</span></div></section>
-<section id="hall" class="page"><div class="head"><h2>Hall of Fame</h2><span class="badge">Community</span></div><div class="rankgrid"><div class="rankcard">🥇<strong>Top Creator</strong><span>anaya</span></div><div class="rankcard">🥈<strong>Rising Star</strong><span>rohan</span></div><div class="rankcard">🥉<strong>Inspiration</strong><span>mehak</span></div></div><div class="card form"><h3>Creator achievements</h3><div class="hallrow">First post <b>+50 XP</b></div><div class="hallrow">Creative explorer <b>+30 XP</b></div><div class="hallrow">Community spark <b>+20 XP</b></div></div></section>
-<section id="chat" class="page"><div class="head"><h2>Messages</h2><span class="badge">Demo inbox</span></div><div class="card form"><div class="hallrow">🌻 <b>Anaya</b><p class="muted">Welcome to AVLOK!</p></div><div class="hallrow">🎨 <b>Rohan</b><p class="muted">Let's share creative ideas.</p></div><p class="muted">Real-time chat will need a secure backend. This is a local preview.</p></div></section>
-<section id="activity" class="page"><div class="head"><h2>Activity</h2></div><div class="card form"><p>✨ Welcome to AVLOK. Your creator journey starts here.</p><p class="muted">New likes, comments and follow notifications will appear here when a backend is connected.</p></div></section>
+
+<section id="discover" class="page">
+ <div class="head"><h2>Discover creators</h2></div>
+ <div class="card form">
+  <input id="search" class="field" placeholder="Search creators, skills, topics..." oninput="searchPeople()">
+  <div id="results" class="muted">🎨 Creative community　 📚 Learning　 📸 Photography</div>
+ </div>
+</section>
+
+<section id="shorts" class="page">
+ <div class="head"><h2>AVLOK Shorts</h2><span class="badge">Quick inspiration</span></div>
+ <div class="grid">
+  <div class="art">▶<br><small>CREATE IN 30 SEC</small></div>
+  <div class="art">✦<br><small>SKILL SPOTLIGHT</small></div>
+ </div>
+ <p class="muted">Short video section demo preview.</p>
+</section>
+
+<section id="quests" class="page">
+ <div class="head"><h2>Quest Zone</h2><span class="badge" id="questXP">0 XP</span></div>
+ <div class="hero">
+  <div class="eyebrow">YOUR NEXT MILESTONE</div>
+  <h1>Make progress<br>mean something.</h1>
+  <p>Create, learn and help your community.</p>
+  <span class="pill" id="xpLabel">0 / 1000 XP</span>
+ </div>
+ <div class="grid">
+  <div class="quest">✍️ <strong>Share an original idea</strong><p class="muted">Publish your first post.</p><button class="badge" onclick="completeQuest('post')">Complete · +50 XP</button></div>
+  <div class="quest">📚 <strong>Knowledge spark</strong><p class="muted">Explore a learning topic.</p><button class="badge" onclick="completeQuest('learn')">Complete · +30 XP</button></div>
+  <div class="quest">🤝 <strong>Community helper</strong><p class="muted">Visit Discover.</p><button class="badge" onclick="completeQuest('community')">Complete · +20 XP</button></div>
+  <div class="quest">📷 <strong>Photo storyteller</strong><p class="muted">Share a photo with its story.</p><button class="badge" onclick="completeQuest('photo')">Complete · +40 XP</button></div>
+ </div>
+ <div class="xp">
+  <div class="xp-top"><span>Creator progress</span><span id="xpPercent">0%</span></div>
+  <div class="bar"><i id="xpBar" style="width:0%"></i></div>
+  <span class="muted">Demo XP points are stored on this device.</span>
+ </div>
+</section>
+
+<section id="hall" class="page">
+ <div class="head"><h2>Hall of Fame</h2><span class="badge">Community</span></div>
+ <div class="rankgrid">
+  <div class="rankcard">🥇<strong>Top Creator</strong><span>anaya</span></div>
+  <div class="rankcard">🥈<strong>Rising Star</strong><span>rohan</span></div>
+  <div class="rankcard">🥉<strong>Inspiration</strong><span>mehak</span></div>
+ </div>
+ <div class="card form">
+  <h3>Creator achievements</h3>
+  <div class="hallrow">First post <b>+50 XP</b></div>
+  <div class="hallrow">Creative explorer <b>+30 XP</b></div>
+  <div class="hallrow">Community spark <b>+20 XP</b></div>
+ </div>
+</section>
+
+<section id="chat" class="page">
+ <div class="head"><h2>Messages</h2><span class="badge">Demo inbox</span></div>
+ <div class="card form">
+  <div class="hallrow">🌻 <b>Anaya</b><p class="muted">Welcome to AVLOK!</p></div>
+  <div class="hallrow">🎨 <b>Rohan</b><p class="muted">Let's share creative ideas.</p></div>
+  <p class="muted">Real-time chat will need a secure backend. This is a local preview.</p>
+ </div>
+</section>
+
+<section id="activity" class="page">
+ <div class="head"><h2>Activity</h2></div>
+ <div class="card form">
+  <p>✨ Welcome to AVLOK. Your creator journey starts here.</p>
+  <p class="muted">New likes, comments and follow notifications will appear here when a backend is connected.</p>
+ </div>
+</section>
+
 <section id="profile" class="page">
- <div class="card form"><div class="profile-head"><div class="profile-pic"><div class="avatar" id="profileAvatar">A</div></div><div><h2 id="profileName" style="margin:0 0 5px">AVLOK Creator</h2><span class="muted" id="profileBio">Your space. Your spark.</span><br><span class="badge">LEVEL 01 · RISING CREATOR</span></div></div>
- <div class="stats"><div><b id="postCount">0</b><span>Posts</span></div><div><b>0</b><span>Followers</span></div><div><b>0</b><span>Following</span></div></div>
- <div class="profile-tools"><button onclick="document.getElementById('profilePhoto').click()">📷 Change profile photo</button><button onclick="editProfile()">✎ Edit profile</button></div><input id="profilePhoto" type="file" accept="image/*" hidden>
- </div><div class="head"><h2>Your posts</h2></div><div id="myPosts"></div>
+ <div class="card form">
+  <div class="profile-head">
+   <div class="profile-pic"><div class="avatar" id="profileAvatar">A</div></div>
+   <div>
+    <h2 id="profileName">AVLOK Creator</h2>
+    <span class="muted" id="profileBio">Your space. Your spark.</span><br>
+    <span class="badge">LEVEL 01 · RISING CREATOR</span>
+   </div>
+  </div>
+  <div class="stats">
+   <div><b id="postCount">0</b><span>Posts</span></div>
+   <div><b>0</b><span>Followers</span></div>
+   <div><b>0</b><span>Following</span></div>
+  </div>
+  <div class="profile-tools">
+   <button onclick="document.getElementById('profilePhoto').click()">📷 Change profile photo</button>
+   <button onclick="editProfile()">✎ Edit profile</button>
+  </div>
+  <input id="profilePhoto" type="file" accept="image/*" hidden>
+ </div>
+ <div class="head"><h2>Your posts</h2></div>
+ <div id="myPosts"></div>
 </section>
 </main>
-<aside class="right"><h3>Creator level</h3><div class="xp"><b>LEVEL 01</b><p class="muted">Rising Creator</p><div class="bar"><i style="width:15%"></i></div><small class="muted">Keep creating and learning.</small></div><h3>Spotlight</h3><p class="muted">✨ Every idea deserves a space to grow.</p></aside>
+
+<aside class="right">
+ <h3>Creator level</h3>
+ <div class="xp"><b>LEVEL 01</b><p class="muted">Rising Creator</p><div class="bar"><i style="width:15%"></i></div><small class="muted">Keep creating and learning.</small></div>
+ <h3>Spotlight</h3>
+ <p class="muted">✨ Every idea deserves a space to grow.</p>
+</aside>
 </div>
 </div>
 
-<!-- Fixed mobile navigation: always outside the page/layout containers -->
 <nav class="bottom" id="bottomNav" aria-label="Main navigation">
- <button class="active" data-bottom="home" onclick="go('home')"><span class="nav-icon-wrap"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
- <button data-bottom="discover" onclick="go('discover')"><span class="nav-icon-wrap"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><span>Discover</span></button>
- <button data-bottom="reels" onclick="go('reels')"><span class="nav-icon-wrap"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m10 8 5 4-5 4z"/></svg></span><span>Reels</span></button>
- <button data-bottom="create" onclick="go('create')"><span class="nav-icon-wrap"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Create</span></button>
- <button data-bottom="chat" onclick="go('chat')"><span class="nav-icon-wrap"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-9.5A7.5 7.5 0 0 1 10.5 4H12"/></svg></span><span>Chat</span></button>
- <button data-bottom="profile" onclick="go('profile')"><span class="nav-icon-wrap nav-profile-wrap" id="bottomProfile"><span class="profile-fallback">A</span><img id="bottomProfileImg" alt="Profile photo"></span><span>Profile</span></button>
+ <button class="active" data-bottom="home" onclick="go('home')">⌂<span>Home</span></button>
+ <button data-bottom="discover" onclick="go('discover')">⌕<span>Discover</span></button>
+ <button data-bottom="create" onclick="go('create')">＋<span>Create</span></button>
+ <button data-bottom="chat" onclick="go('chat')">▤<span>Chat</span></button>
+ <button data-bottom="profile" onclick="go('profile')">◉<span>Profile</span></button>
 </nav>
+
 <div id="toast" class="toast" role="status"></div>
-<div class="modal" id="modal"><div class="modalbox"><div class="trophy">🏆</div><h2 id="modalTitle">Achievement unlocked!</h2><p id="modalText"></p><button class="close" onclick="closeModal()">Continue</button></div></div>
+<div class="modal" id="modal">
+ <div class="modalbox">
+  <div class="trophy">🏆</div>
+  <h2 id="modalTitle">Achievement unlocked!</h2>
+  <p id="modalText"></p>
+  <button class="close" onclick="closeModal()">Continue</button>
+ </div>
+</div>
 
 <script src="script.js"></script>
 </body>
