@@ -144,3 +144,23 @@ textarea.field{min-height:100px;resize:vertical}
 .profile-tools button:active {
     transform: scale(0.96);
 }
+.bottom button .ui-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.profile-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+}
+
+.profile-tools .ui-icon {
+  width: 20px;
+  height: 20px;
+}
